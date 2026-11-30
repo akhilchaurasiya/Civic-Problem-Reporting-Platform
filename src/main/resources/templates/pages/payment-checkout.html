@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Complete Payment</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background:#f3f6f8; margin:0; padding:40px; }
+    .card { max-width:720px; margin:40px auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 6px 22px rgba(2,6,23,0.08); }
+    h2 { color:#0b7db3; margin:0 0 8px; }
+    p { color:#374151; }
+    .meta { color:#6b7280; font-size:0.95rem; margin:8px 0 16px; }
+    .loader { padding:12px; display:inline-block; background:#eef6fb; color:#0b7db3; border-radius:8px; }
+  </style>
+  <link rel="stylesheet" th:href="@{/css/responsive.css}" href="/css/responsive.css" />
+  <script defer th:src="@{/js/responsive.js}" src="/js/responsive.js"></script>
+</head>
+<body class="civic-checkout">
+  <div class="card">
+    <h2>Complete Your Payment</h2>
+
+    <p class="meta">
+      Issue: <strong th:text="${issueTitle}">Issue title</strong> <br/>
+      Amount: <strong>₹<span th:text="${amount / 100}">0</span></strong>
+    </p>
+
+    <p>You'll be redirected to Razorpay checkout. After payment you'll be returned here briefly.</p>
+
+    <div>
+      <div class="loader">Opening payment window...</div>
+    </div>
+
+    <!-- Hidden form used to POST confirmation to server -->
+    <form id="confirmForm" th:action="@{/payments/confirm}" method="post" style="display:none;">
+      <input type="hidden" name="razorpay_payment_id" id="razorpayPaymentId"/>
+      <input type="hidden" name="razorpay_order_id" id="razorpayOrderId"/>
+      <input type="hidden" name="razorpay_signature" id="razorpaySignature"/>
+      <input type="hidden" name="issueId" th:value="${issueId}"/>
+      <!-- include CSRF token only if present to avoid null errors -->
+      <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    </form>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script th:inline="javascript">
+    /*<![CDATA[*/
+    var options = {
+      "key": /*[[${razorpayKeyId}]]*/ "rzp_test_placeholder",
+      "amount": /*[[${amount}]]*/ 50000,
+      "currency": /*[[${currency}]]*/ "INR",
+      "name": "CivicIssueReporter",
+      "description": "Issue payment (guaranteed resolution within 2 days)",
+      "order_id": /*[[${orderId}]]*/ "",
+      "handler": function (response){
+          document.getElementById('razorpayPaymentId').value = response.razorpay_payment_id;
+          document.getElementById('razorpayOrderId').value   = response.razorpay_order_id;
+          document.getElementById('razorpaySignature').value = response.razorpay_signature;
+          document.getElementById('confirmForm').submit();
+      },
+      "prefill": {
+        "name": /*[[${displayName}]]*/ "",
+        "email": /*[[${payerEmail}]]*/ ""
+      },
+      "theme": { "color": "#0b7db3" }
+    };
+
+    var rzp1 = new Razorpay(options);
+    rzp1.on('payment.failed', function (response){
+       alert('Payment failed: ' + (response.error && response.error.description ? response.error.description : 'Unknown'));
+       window.location.href = /*[[@{/issues?view=payments}]]*/ '/issues?view=payments';
+    });
+
+    // open checkout after small delay to allow page render
+    setTimeout(function(){ rzp1.open(); }, 300);
+    /*]]>*/
+  </script>
+</body>
+</html>

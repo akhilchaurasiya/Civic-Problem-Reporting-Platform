@@ -1,0 +1,313 @@
+@charset "UTF-8";
+
+/* General styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f8;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 0.6rem 1.5rem;            /* slightly tighter vertical padding */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+/* header left brand */
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.header .brand img.logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(1, 66, 140, 0.06);
+}
+.header .brand .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.header .brand .brand-text .brand-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0b2f50; /* slightly darker than your logo color */
+}
+.header .brand .brand-text .brand-sub {
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* header right actions */
+.header .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* welcome text */
+.header .welcome-text {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-right: 0.6rem;
+  white-space: nowrap;
+}
+
+/* small button base */
+.header .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  line-height: 1;
+}
+
+/* home button (similar style as dashboard/profile buttons) */
+.header .btn-home {
+  background: white;
+  color: #059669; /* green tone for home */
+  border-color: rgba(5,150,105,0.12);
+}
+.header .btn-home:hover {
+  background: rgba(5,150,105,0.06);
+  transform: translateY(-1px);
+}
+
+
+/* subtle dashboard button */
+.header .btn-dashboard {
+  background: white;
+  color: #0f69b3;
+  border-color: rgba(15,105,179,0.12);
+  box-shadow: 0 1px 0 rgba(15,105,179,0.02);
+}
+.header .btn-dashboard:hover {
+  background: rgba(15,105,179,0.06);
+  transform: translateY(-1px);
+}
+
+/* profile button (neutral gray) */
+.header .btn-profile {
+  background: white;
+  color: #374151; /* gray-700 */
+  border-color: rgba(55,65,81,0.12);
+}
+.header .btn-profile:hover {
+  background: rgba(55,65,81,0.06);
+  transform: translateY(-1px);
+}
+
+
+/* logout button (outlined red) */
+.header .btn-logout {
+  background: white;
+  color: #b02a37;
+  border-color: rgba(176,42,55,0.12);
+}
+.header .btn-logout:hover {
+  background: rgba(176,42,55,0.06);
+  transform: translateY(-1px);
+}
+
+/* small icon in buttons set */
+.header .btn i {
+  font-size: 0.95rem;
+}
+
+/* make sure header doesn't overlap page content -
+   main container should have top padding equal to header height */
+main.container {
+  padding-top: 4.2rem; /* ensures content sits below fixed header */
+}
+
+/* Keep the rest of your original CSS below */
+
+/* Profile button (older, keep if used elsewhere) */
+.profile-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 9999px;
+  text-decoration: none;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+.profile-btn:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Sections */
+.welcome {
+  padding-top: 1rem;
+}
+.welcome h1 {
+  font-size: 2rem;
+  color: #0577b7;
+  font-weight: 800;
+}
+.welcome p {
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.search h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.5rem;
+  color: #444;
+}
+
+.search-box {
+  position: relative;
+  max-width: 400px;
+}
+.search-box i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #888;
+}
+.search-box input {
+  width: 100%;
+  padding: 0.6rem 0.6rem 0.6rem 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+/* Issues section */
+.issues-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0 1rem;
+}
+.issues-header h2 {
+  font-size: 1.5rem;
+  color: #0577b7;
+}
+
+.issues-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.issue-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.issue-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.issue-img {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+.issue-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.status {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+.status-resolved {
+  background: #d1fae5;
+  color: #065f46;
+}
+.status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.issue-content {
+  padding: 1rem;
+}
+.issue-content h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+.issue-content p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0.5rem 0;
+}
+.meta p {
+  font-size: 0.8rem;
+  color: #555;
+  margin: 0.3rem 0;
+}
+.meta i {
+  color: #888;
+  margin-right: 0.3rem;
+}
+
+/* Floating button */
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(to right, #016dd0, #159e52);
+  color: white;
+  padding: 0.9rem 1.5rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}

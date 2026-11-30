@@ -1,0 +1,41 @@
+# Maven build files
+target/
+*.class
+
+# Eclipse IDE
+.settings/
+.classpath
+.project
+.factorypath
+.springBeans
+*.launch
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# User-generated uploads
+/uploads/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+
+# Operating system files
+.DS_Store
+Thumbs.db

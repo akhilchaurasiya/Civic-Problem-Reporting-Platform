@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Issue Center</title>
+
+  <!-- Font Awesome icons -->
+   <link rel="stylesheet" th:href="@{/css/citizen.css}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Self-contained CSS for the page (drop-in) -->
+  <style>
+    :root {
+      --accent: #0b7db3;
+      --accent-2: #06b6d4;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --surface: #f3f6f8;
+      --input-border: #e6eef6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--surface);
+      color: #0f1724;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.4;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(255,255,255,0.98);
+      box-shadow: 0 2px 6px rgba(2,6,23,0.06);
+      z-index: 120;
+    }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-img { width:40px; height:40px; border-radius:8px; background:linear-gradient(180deg,#e6f6ff,#dff3fb);
+                 display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent); }
+    .brand-title { font-weight:700; color:var(--accent); font-size:1rem; }
+    .brand-sub { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+
+    .header-right { display:flex; align-items:center; gap:12px; }
+    .welcome-text { color:#475569; font-size:0.95rem; margin-right:6px; white-space:nowrap; }
+
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:10px; border:1px solid transparent;
+      font-size:0.92rem; cursor:pointer; text-decoration:none; color:inherit;
+      transition:all .14s ease; background:white;
+    }
+    .btn i { font-size:1rem; color:inherit; }
+    .btn-dashboard { color:#0f69b3; border-color: rgba(15,105,179,0.08); }
+    .btn-dashboard:hover { background: rgba(15,105,179,0.06); transform:translateY(-2px); }
+    .btn-profile { color:#374151; border-color: rgba(55,65,81,0.06); }
+    .btn-profile:hover { background: rgba(55,65,81,0.04); transform:translateY(-2px); }
+    .btn-logout { color:#b02a37; border-color: rgba(176,42,55,0.08); }
+    .btn-logout:hover { background: rgba(176,42,55,0.06); transform:translateY(-2px); }
+
+    main.container { max-width:1200px; margin:0 auto; padding:92px 20px 40px; }
+
+    /* ---------- layout ---------- */
+    .layout { display:flex; gap:20px; align-items:flex-start; }
+
+    /* left menu */
+    aside.left {
+      width:300px; min-width:260px;
+      background:var(--card-bg); border-radius:12px; padding:18px;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.04);
+      position:sticky; top:84px;
+      height: fit-content;
+    }
+    .left .title { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--accent); margin-bottom:8px; font-size:1.05rem; }
+    .left p.desc { color:var(--muted); font-size:0.92rem; margin:6px 0 12px; }
+    .menu { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+    .menu button {
+      display:flex; align-items:center; gap:12px; text-decoration:none;
+      padding:10px 12px; border-radius:10px; color:#1f2937; border:1px solid transparent;
+      transition:all .12s ease; background:transparent; cursor:pointer; font-size:0.95rem;
+    }
+    .menu button i { width:22px; text-align:center; color:var(--accent); font-size:1.05rem; }
+    .menu button:hover { background: linear-gradient(90deg,#f3fbff,#f8fdff); transform:translateY(-2px); }
+    .menu button.active { background: linear-gradient(90deg,#eef6fb,#f7fcff); border-color: rgba(15,105,179,0.06); color:var(--accent); box-shadow: inset 0 -1px 0 rgba(15,105,179,0.02); }
+
+    .left .tip { background:#fbfdff; padding:10px; border-radius:8px; color:var(--muted); font-size:0.9rem; margin-top:10px; }
+
+    /* right content area */
+    section.content { flex:1; min-width:0; }
+    .card { background:var(--card-bg); border-radius:12px; padding:18px; box-shadow:0 8px 20px rgba(2,6,23,0.04); margin-bottom:16px; }
+
+    /* overview */
+    .welcome-block { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .welcome-block h2 { color:var(--accent); margin:0; }
+    .welcome-sub { color:var(--muted); margin-top:6px; }
+
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0 0; }
+    .stat { background:#fff; padding:18px; border-radius:10px; text-align:center; box-shadow: 0 2px 8px rgba(2,6,23,0.04); }
+    .stat .num { font-size:1.6rem; font-weight:700; color:#0b7db3; }
+    .stat .label { color:var(--muted); margin-top:6px; }
+
+    /* issues list */
+    .issue-item { display:flex; gap:14px; padding:14px; border-radius:10px; border:1px solid #eef2f7; margin-bottom:12px; align-items:flex-start; }
+    .issue-thumb { width:140px; height:88px; border-radius:8px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .issue-thumb img { width:100%; height:100%; object-fit:cover; }
+    .issue-main { flex:1; }
+    .issue-meta { color:var(--muted); font-size:0.87rem; margin-top:6px; }
+    .issue-actions { margin-top:8px; display:flex; gap:8px; }
+    .small-btn { background:#fff; padding:8px 10px; border-radius:8px; border:1px solid #e6eef6; cursor:pointer; color:var(--accent); text-decoration:none; display:inline-flex; gap:8px; align-items:center; }
+
+    /* form styles */
+    .form-row { display:grid; gap:8px; margin-bottom:12px; }
+    .form-row label { font-weight:600; color:#0f1724; font-size:0.95rem; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .input, select, textarea {
+      width:100%; padding:12px; border-radius:10px; border:1px solid var(--input-border);
+      font-size:0.95rem; background:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    textarea { min-height:140px; resize:vertical; }
+
+    .submit-row { display:flex; justify-content:flex-end; margin-top:10px; }
+    .submit-btn {
+      padding:10px 16px; border-radius:10px; border:none; color:white;
+      background: linear-gradient(90deg,var(--accent), var(--accent-2)); cursor:pointer; font-weight:600;
+      box-shadow: 0 6px 18px rgba(6,182,212,0.12);
+    }
+
+    /* Coming soon */
+    .coming-soon {
+      display:flex; align-items:center; gap:14px; justify-content:center; padding:28px; border-radius:10px; background:linear-gradient(180deg,#fbfdff,#ffffff);
+      color:var(--muted); border:1px dashed #e6eef6; font-size:1.03rem;
+    }
+
+    /* responsive */
+    @media (max-width:980px) {
+      .layout { flex-direction:column; }
+      aside.left { width:100%; position:relative; top:auto; }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .issue-thumb { width:120px; height:72px; }
+    }
+  </style>
+  <link rel="stylesheet" th:href="@{/css/responsive.css}" href="/css/responsive.css" />
+  <script defer th:src="@{/js/responsive.js}" src="/js/responsive.js"></script>
+</head>
+<body class="civic-app">
+
+  <!-- Include the header -->
+  <div th:replace="~{pages/header :: appHeader}"></div>
+
+  <!-- MAIN -->
+  <main class="container">
+    <div class="layout">
+
+      <!-- LEFT MENU -->
+      <aside class="left" role="navigation" aria-label="Issue menu">
+        <div class="title"><i class="fa fa-map-pin" style="font-size:1.05rem"></i> Issue Center</div>
+        <p class="desc">Create new issues, view your reports and monitor statuses. Use the menu to switch views.</p>
+
+        <nav class="menu" id="leftMenu">
+          <button data-target="overview" class="menu-btn active"><i class="fa fa-house"></i> Overview</button>
+          <button data-target="mine" class="menu-btn"><i class="fa fa-list"></i> My Reported Issues</button>
+          <button data-target="create" class="menu-btn"><i class="fa fa-plus-circle"></i> Create New Issue</button>
+          <button data-target="reports" class="menu-btn"><i class="fa fa-chart-bar"></i> Issue Reports</button>
+          <button data-target="payments" class="menu-btn"><i class="fa fa-credit-card"></i> Payments</button>
+          <button data-target="notifications" class="menu-btn"><i class="fa fa-bell"></i> Notifications</button>
+        </nav>
+
+        <hr style="border:none; height:1px; background:#eef6fb; margin:12px 0">
+
+        <div class="tip"><strong>Tip:</strong> Add a clear title and a photo for faster handling by the department.</div>
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <section class="content">
+
+        <!-- OVERVIEW (default visible) -->
+        <div id="panel-overview" class="card panel" style="display:block;">
+          <div class="welcome-block">
+            <div>
+              <h2>Welcome, <span th:text="${displayName}">User</span></h2>
+              <p class="welcome-sub">Manage your reports, view statuses, and submit new issues to help improve your community.</p>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center;">
+              <a th:href="@{/issues?view=mine}" class="btn" style="border-color: rgba(6,182,212,0.08); color:var(--accent)"><i class="fa fa-list"></i> My Issues</a>
+              <a th:href="@{/issues?view=create}" class="btn" style="border-color: rgba(15,105,179,0.08); color:var(--accent)"><i class="fa fa-plus"></i> Create Issue</a>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="num" th:text="${totalIssues}">0</div>
+              <div class="label">Total Issues</div>
+            </div>
+            <div class="stat">
+              <div class="num" th:text="${resolvedCount}">0</div>
+              <div class="label">Resolved</div>
+            </div>
+            <div class="stat">
+              <div class="num" th:text="${inProgressCount}">0</div>
+              <div class="label">In Progress</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATE (hidden initially) -->
+        <div id="panel-create" class="card panel" style="display:none;">
+          <h3 style="color:var(--accent); margin-top:0;">Report New Issue</h3>
+
+          <form th:action="@{/issues/create}" th:object="${issueForm}" method="post" enctype="multipart/form-data">
+            <div class="form-row">
+              <label>Issue Title *</label>
+              <input class="input" th:field="*{title}" type="text" placeholder="Give a brief, descriptive title" required />
+            </div>
+
+            <div class="form-row">
+              <label>Category *</label>
+              <select class="input" th:field="*{forwardedTo.id}" required>
+                <option value="">-- Select category --</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}">Category</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>Issue Description *</label>
+              <textarea class="input" th:field="*{description}" placeholder="Describe the issue with details (location, hazards)..." required></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-row">
+                <label>Street Address</label>
+                <input class="input" th:field="*{address.streetAddress}" placeholder="Street address or landmark" />
+              </div>
+              <div class="form-row">
+                <label>Area / Locality</label>
+                <input class="input" th:field="*{address.areaName}" placeholder="Area / neighborhood" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-row">
+                <label>City</label>
+                <input class="input" th:field="*{address.city}" placeholder="City" />
+              </div>
+              <div class="form-row">
+                <label>State</label>
+                <input class="input" th:field="*{address.state}" placeholder="State" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-row">
+                <label>Pincode</label>
+                <input class="input" th:field="*{address.pincode}" placeholder="Pincode" />
+              </div>
+              <div class="form-row">
+                <label>Upload Photo / Video</label>
+                <input type="file" name="mediaFile" accept="image/*,video/*" />
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="submit-btn"><i class="fa fa-paper-plane"></i>&nbsp; Submit Issue</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- MY ISSUES (hidden initially) -->
+        <div id="panel-mine" class="card panel" style="display:none;">
+          <h3 style="color:var(--accent); margin-top:0;">My Reported Issues</h3>
+
+          <div th:if="${myIssues == null or #lists.isEmpty(myIssues)}" style="color:var(--muted); padding:12px;">You have not reported any issues yet.</div>
+
+          <div th:each="issue : ${myIssues}">
+            <div class="issue-item">
+              <div class="issue-thumb">
+                <img th:if="${issue.imageUrl != null}" th:src="${issue.imageUrl}" alt="issue image"/>
+                <div th:if="${issue.imageUrl == null}" style="padding:6px; color:var(--muted); font-size:0.9rem;">No photo</div>
+              </div>
+
+              <div class="issue-main">
+                <div style="display:flex; justify-content:space-between; gap:10px;">
+                  <div>
+                    <div style="font-weight:700; font-size:1.05rem;" th:text="${issue.title}">Issue title</div>
+                    <div class="issue-meta">
+                      <span th:text="${issue.forwardedTo != null ? issue.forwardedTo.name : 'Unassigned'}"></span>
+                      &nbsp; • &nbsp;
+                      <span>Status: <strong th:text="${issue.status}">REPORTED</strong></span>
+                    </div>
+                  </div>
+
+                  <div style="text-align:right; color:var(--muted); font-size:0.88rem;">
+                    <div>Reported: <span th:text="${issue.reportedAt}">-</span></div>
+                    <div>Assigned: <span th:text="${issue.assignedAt}">-</span></div>
+                    <div>Resolved: <span th:text="${issue.resolvedAt}">-</span></div>
+                  </div>
+                </div>
+
+                <div style="margin-top:8px; color:#374151;">
+                  <div th:text="${issue.description}">Issue description</div>
+                  <div style="margin-top:8px; color:var(--muted);">
+                    Assigned to: <strong th:text="${issue.assignedTo != null ? issue.assignedTo.username : 'Not assigned'}">-</strong>
+                    &nbsp; • &nbsp;
+                    Forwarded to: <strong th:text="${issue.forwardedTo != null ? issue.forwardedTo.name : 'Not forwarded'}">-</strong>
+                  </div>
+                </div>
+
+                <div class="issue-actions">
+                  <a th:href="@{|/issues/view/${issue.id}|}" class="small-btn"><i class="fa fa-eye"></i> View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ISSUE REPORTS (hidden initially) -->
+        <div id="panel-reports" class="card panel" style="display:none;">
+          <h3 style="color:var(--accent); margin-top:0;">Issue Reports</h3>
+          <p style="color:var(--muted)">Aggregate reports and analytics will be available here for admins. For now this is a placeholder.</p>
+        </div>
+
+
+ 
+  
+  
+      <!-- PAYMENTS -->
+<!-- PAYMENTS -->
+<div id="panel-payments" class="card panel" style="display:none;">
+  <h3 style="color:var(--accent); margin-top:0;">Make a Payment</h3>
+  
+   <!-- ✅ Messages here -->
+  <div th:if="${success}" style="color:green;margin-bottom:10px;" th:text="${success}"></div>
+  <div th:if="${error}" style="color:red;margin-bottom:10px;" th:text="${error}"></div>
+
+  <form th:action="@{/payments/create}" method="post" style="display:grid; gap:10px; max-width:700px;">
+    <label style="font-weight:600;">Select Issue</label>
+    <select name="issueId" required class="input" style="max-width:420px;">
+      <option value="">-- Choose Issue --</option>
+      <option th:each="i : ${myIssues}" th:value="${i.id}" th:text="${i.title}">Issue</option>
+    </select>
+
+    <div style="display:flex; align-items:center; gap:16px; margin-top:6px;">
+      <div>
+        <p style="margin:0; font-weight:700; color:#0b7db3;">Amount</p>
+        <p style="margin:0;">₹500 <small style="color:#6b7280"> (guaranteed resolution within 2 days or refund)</small></p>
+      </div>
+
+      <div>
+        <label style="font-weight:600;">Payment Mode</label>
+        <select name="paymentMethod" required class="input" style="min-width:200px;">
+          <option value="RAZORPAY">Online (Razorpay)</option>
+          <option value="UPI">UPI</option>
+          <option value="CARD">Credit/Debit Card</option>
+          <option value="WALLET">Wallet</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="submit-row" style="margin-top:12px;">
+      <button type="submit" class="submit-btn"><i class="fa fa-credit-card"></i>&nbsp; Proceed to Pay ₹500</button>
+    </div>
+  </form>
+
+  <hr style="margin:20px 0;">
+
+  <h3 style="margin-top:0;color:var(--accent)">My Payments</h3>
+  <div th:if="${payments == null or #lists.isEmpty(payments)}" style="color:var(--muted); padding:12px;">
+    No payments found.
+  </div>
+
+  <div class="civic-table-group" th:if="${payments != null}"><p class="civic-table-hint">Swipe or scroll sideways to see all columns.</p><div class="civic-table-scroll" role="region" aria-label="Scrollable records" tabindex="0"><table style="width:100%; border-collapse:collapse; margin-top:10px;">
+    <thead>
+      <tr style="text-align:left; color:#374151;">
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Issue</th>
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Amount</th>
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Txn ID</th>
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Mode</th>
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Status</th>
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Paid At</th>
+        <th style="padding:8px; border-bottom:1px solid #eef2f7;">Receipt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="p : ${payments}">
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;" th:text="${p.issue != null ? p.issue.title : '-'}">Issue</td>
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;" th:text="'₹' + ${p.amount}">₹0</td>
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;" th:text="${p.transactionId}">txn</td>
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;" th:text="${p.paymentMethod}">RAZORPAY</td>
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;" th:text="${p.confirmed ? 'Confirmed' : 'Pending'}">Confirmed</td>
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;" th:text="${p.paidAt}">date</td>
+        <td style="padding:8px; border-bottom:1px solid #f3f6f8;">
+      <a th:href="@{|/payments/receipt/${p.id}|}" target="_blank" class="small-btn">
+        <i class="fa fa-file-pdf"></i> View PDF
+      </a>
+    </td>
+      </tr>
+    </tbody>
+  </table></div></div>
+</div>
+
+
+        <!-- NOTIFICATIONS (coming soon) -->
+        <div id="panel-notifications" class="card panel" style="display:none;">
+          <div class="coming-soon"><i class="fa fa-bell"></i> Notifications — Coming soon</div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ---------- JS: client-side toggling for left menu ---------- -->
+  <script>
+    (function(){
+      const menu = document.getElementById('leftMenu');
+      const buttons = menu.querySelectorAll('.menu-btn');
+      const panels = {
+        overview: document.getElementById('panel-overview'),
+        create: document.getElementById('panel-create'),
+        mine: document.getElementById('panel-mine'),
+        reports: document.getElementById('panel-reports'),
+        payments: document.getElementById('panel-payments'),
+        notifications: document.getElementById('panel-notifications')
+      };
+
+      // show only one panel, hide others
+      function showPanel(name) {
+        Object.keys(panels).forEach(k => {
+          const el = panels[k];
+          if (!el) return;
+          el.style.display = (k === name) ? 'block' : 'none';
+        });
+        // update active button look
+        buttons.forEach(b => {
+          if (b.dataset.target === name) b.classList.add('active');
+          else b.classList.remove('active');
+        });
+        // scroll top of right section for better UX
+        document.querySelector('section.content').scrollTop = 0;
+      }
+
+      // attach clicks
+      buttons.forEach(btn => {
+        btn.addEventListener('click', function(e){
+          const target = btn.dataset.target;
+          showPanel(target);
+          // update URL query param so bookmarking is possible without server side (optional)
+          if (history && history.replaceState) {
+            const url = new URL(window.location);
+            url.searchParams.set('view', target);
+            history.replaceState({}, '', url);
+          }
+        });
+      });
+
+      // default: show overview (or from query param)
+      const urlParams = new URLSearchParams(window.location.search);
+      const start = urlParams.get('view') || 'overview';
+      if (panels[start]) {
+        // set the initial active class
+        buttons.forEach(b => {
+          if (b.dataset.target === start) b.classList.add('active');
+          else b.classList.remove('active');
+        });
+        showPanel(start);
+      } else {
+        showPanel('overview');
+      }
+    })();
+  </script>
+</body>
+</html>

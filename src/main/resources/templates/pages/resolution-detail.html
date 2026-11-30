@@ -1,0 +1,57 @@
+<!-- dashboard/fragments/issue-detail.html -->
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+ <link rel="stylesheet"
+          th:href="@{/css/responsive.css}"
+          href="/css/responsive.css" />
+
+    <script defer
+            th:src="@{/js/responsive.js}"
+            src="/js/responsive.js">
+    </script>
+
+  <body>
+    <div th:fragment="detail">
+      <div>
+        <h5 th:text="${issue.title}">Issue Title</h5>
+        <div class="muted" th:text="${issue.forwardedTo != null ? issue.forwardedTo.name : 'Unassigned'}">Department</div>
+        <hr/>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <div style="flex:1">
+            <p><strong>Description:</strong></p>
+            <p th:text="${issue.description}">Issue description</p>
+
+            <p><strong>Address:</strong>
+               <span th:if="${issue.address != null}"
+                     th:text="${issue.address.streetAddress + ', ' + issue.address.city}">addr</span>
+               <span th:unless="${issue.address != null}">Not provided</span>
+            </p>
+
+            <p><strong>Reported by:</strong> <span th:text="${issue.reportedBy != null ? issue.reportedBy.username : '-'}">user</span></p>
+            <p><strong>Assigned to:</strong> <span th:text="${issue.assignedTo != null ? issue.assignedTo.username : '-'}">staff</span></p>
+            <p><strong>Status:</strong> <span th:text="${issue.status}">STATUS</span></p>
+            <p><strong>Reported at:</strong> <span th:text="${#temporals.format(issue.reportedAt, 'MMM dd, yyyy HH:mm')}">date</span></p>
+          </div>
+
+          <div style="width:320px">
+            <div th:if="${issue.imageUrl != null}">
+              <img th:src="${issue.imageUrl}" alt="issue image" style="width:100%; border-radius:8px; object-fit:cover; border:1px solid #eee"/>
+            </div>
+            <div th:if="${issue.resolvedImageUrl != null}" style="margin-top:10px">
+              <p class="muted"><strong>Resolution proof:</strong></p>
+              <img th:src="${issue.resolvedImageUrl}" alt="proof" style="width:100%; border-radius:8px; object-fit:cover; border:1px solid #eee"/>
+              <p th:text="${issue.resolutionDetails}" style="margin-top:8px"></p>
+            </div>
+          </div>
+        </div>
+
+        <hr/>
+        <div>
+          <h6>History</h6>
+          <div th:if="${issue.notifications == null or #lists.isEmpty(issue.notifications)}" class="muted">No history available here (use status history repository view).</div>
+          <!-- If you want to show IssueStatusHistory, you can include them in model via controller -->
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

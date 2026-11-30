@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicReport - Sign Up</title>
+
+  <style>
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f0f7f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-box {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+}
+
+.brand {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #016dd0, #159e52);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #e5e7eb;
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  border: none;
+  padding: 0.6rem;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tab-btn.active {
+  background: linear-gradient(to right, #016dd0, #159e52);
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tab-content.active {
+  display: flex;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border: 1px solid #016dd0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.checkbox a {
+  color: #016dd0;
+  text-decoration: none;
+}
+
+.checkbox a:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  width: 100%;
+  background: linear-gradient(to right, #016dd0, #159e52);
+  color: white;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+.footer {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.footer a {
+  color: #016dd0;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.back {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+  </style>
+  <link rel="stylesheet" th:href="@{/css/responsive.css}" href="/css/responsive.css" />
+  <script defer th:src="@{/js/responsive.js}" src="/js/responsive.js"></script>
+</head>
+<body class="civic-auth">
+  <div class="container">
+    <!-- Logo + Header -->
+    <div class="header">
+      <div class="logo-box">
+        <img src="images/civic-issue.jpg" alt="Civic Logo" class="logo" />
+      </div>
+      <h1 class="brand">CivicReport</h1>
+      <p class="subtitle">Building Better Communities</p>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <h2 class="title">Create Account</h2>
+      <p class="description">Join our community to report issues and help build better cities</p>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'citizen')">Citizen</button>
+        <!-- <button class="tab-btn" onclick="openTab(event, 'admin')">Administrator</button> -->
+      </div>
+
+      <!-- Citizen Signup -->
+      <form id="citizen" class="tab-content active" th:action="@{/signup}" method="post">
+        <label>User Name</label>
+        <input type="text" name="userName" placeholder="John Doe" required />
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="citizen@example.com" required />
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="0123456789" required />
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create a strong password" required />
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirmPassword" placeholder="Confirm your password" required />
+
+        <div class="checkbox">
+          <input type="checkbox" id="citizen-terms" required />
+          <label for="citizen-terms">I agree to the <a href="#">Terms and Conditions</a></label>
+        </div>
+
+        <button type="submit" class="btn">Create Citizen Account</button>
+      </form>
+
+      <!-- Admin Signup -->
+<!--       <form id="admin" class="tab-content"> -->
+<!--         <label>Full Name</label> -->
+<!--         <input type="text" placeholder="Narendra Modi" required /> -->
+
+<!--         <label>Official Email</label> -->
+<!--         <input type="email" placeholder="admin@city.gov" required /> -->
+
+<!--         <label>Phone Number</label> -->
+<!--         <input type="tel" placeholder="0123456789" required /> -->
+
+<!--         <label>Department</label> -->
+<!--         <input type="text" placeholder="Public Works" required /> -->
+
+<!--         <label>Admin Access Code</label> -->
+<!--         <input type="text" placeholder="Enter access code" required /> -->
+
+<!--         <label>Password</label> -->
+<!--         <input type="password" placeholder="Create a strong password" required /> -->
+
+<!--         <label>Confirm Password</label> -->
+<!--         <input type="password" placeholder="Confirm your password" required /> -->
+
+<!--         <div class="checkbox"> -->
+<!--           <input type="checkbox" id="admin-terms" required /> -->
+<!--           <label for="admin-terms">I agree to the <a href="#">Terms and Conditions</a></label> -->
+<!--         </div> -->
+
+<!--         <button type="submit" class="btn">Create Admin Account</button> -->
+<!--       </form> -->
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>Already have an account? <a th:href="@{/signin}">Sign in here</a></p>
+        <a th:href="@{/}" class="back">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openTab(evt, tabId) {
+      const contents = document.querySelectorAll(".tab-content");
+      const buttons = document.querySelectorAll(".tab-btn");
+
+      contents.forEach(c => c.classList.remove("active"));
+      buttons.forEach(b => b.classList.remove("active"));
+
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+  </script>
+</body>
+</html>

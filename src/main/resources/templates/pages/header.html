@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+</head>
+<body>
+	<!-- Reusable header fragment -->
+	<div th:fragment="appHeader">
+		<header class="header">
+			<div class="brand">
+				<img class="logo-img" th:src="@{/images/civic-issue.jpg}"
+					src="/images/logo.png" alt="logo" />
+				<div class="brand-text">
+					<span class="brand-title">CivicIssueRepoter</span> <span
+						class="brand-sub">Building Better Communities</span>
+				</div>
+			</div>
+
+			<div class="nav-actions">
+				<div class="welcome-text">
+					Welcome, <strong
+						th:text="${displayName != null ? displayName : (loggedInUser != null ? loggedInUser.username : 'Guest')}">User</strong>!
+				</div>
+
+
+<!-- 				Home button (citizen only) -->
+				<!-- Home button visible only for CITIZEN role (or when not logged in if you want) -->
+					<a th:if="${loggedInUser == null or (loggedInUser.role != null and loggedInUser.role.name() == 'CITIZEN')}"
+					   th:href="@{/userDashboard}"
+					   class="btn btn-home"
+					   title="Home">
+					  <i class="fa fa-house"></i>
+					  <span class="btn-text">Home</span>
+					</a>
+
+				<!-- Role-aware Dashboard link (only one of these will render) -->
+
+				<!-- Admin -->
+				<a
+					th:if="${loggedInUser == null or (loggedInUser.role != null and loggedInUser.role.name() == 'ADMIN')}"
+					th:href="@{/admin/dashboard}" class="btn btn-dashboard"
+					title="Dashboard"> <i class="fa fa-table-cells"></i> <span
+					class="btn-text">Dashboard</span>
+				</a>
+
+				<!-- Department Head -->
+				<a
+					th:if="${loggedInUser == null or (loggedInUser.role != null and loggedInUser.role.name() == 'HEAD')}"
+					th:href="@{/head/dashboard(section='dashboard')}"
+					class="btn btn-dashboard" title="Dashboard"> <i
+					class="fa fa-table-cells"></i> <span class="btn-text">Dashboard</span>
+				</a>
+
+				<!-- Staff -->
+				<a
+					th:if="${loggedInUser == null or (loggedInUser.role != null and loggedInUser.role.name() == 'STAFF')}"
+					th:href="@{/staff/dashboard}" class="btn btn-dashboard"
+					title="Dashboard"> <i class="fa fa-table-cells"></i> <span
+					class="btn-text">Dashboard</span>
+				</a>
+
+				<!-- Citizen (regular user) -->
+				<a
+					th:if="${loggedInUser == null or (loggedInUser.role != null and loggedInUser.role.name() == 'CITIZEN')}"
+					th:href="@{/issues(view='overview')}" class="btn btn-dashboard"
+					title="Issues"> <i class="fa fa-table-cells"></i> <span
+					class="btn-text">Dashboard</span>
+				</a>
+
+				<!-- Profile (all roles) -->
+				<a th:href="@{/userProfile}" class="btn btn-profile"
+					title="My Profile"> <i class="fa fa-user"></i> <span>Profile</span>
+				</a>
+
+				<!-- Logout -->
+				<form th:action="@{/logout}" method="post" style="display:inline;">
+<!--     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" /> -->
+    <button type="submit" class="btn btn-logout" title="Logout">
+        <i class="fa fa-right-from-bracket"></i>
+        <span class="btn-text">Logout</span>
+    </button>
+</form>
+			</div>
+		</header>
+	</div>
+</body>
+</html>

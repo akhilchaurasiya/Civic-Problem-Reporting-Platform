@@ -1,0 +1,694 @@
+@charset "UTF-8";
+
+/* CivicReport Responsive Design */
+
+:root {
+    --civic-blue: #086b9c;
+    --civic-ink: #172b3d;
+    --civic-line: #e1eaf0;
+    --civic-focus: #087db3;
+}
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-wrap: anywhere;
+}
+
+img, video, canvas {
+    max-width: 100%;
+}
+
+input, select, textarea {
+    max-width: 100%;
+    min-width: 0;
+}
+
+button, a, input, select, textarea {
+    touch-action: manipulation;
+}
+
+:focus-visible {
+    outline: 3px solid var(--civic-focus);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   APPLICATION LAYOUT
+============================== */
+
+.civic-app {
+    background: #f3f7fa;
+    color: var(--civic-ink);
+}
+
+.civic-app main.container {
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: clamp(12px, 2.5vw, 32px);
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.civic-app .header {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 64px;
+    gap: 12px;
+    padding: 10px clamp(12px, 2.5vw, 32px);
+    background: #fff;
+    border-bottom: 1px solid var(--civic-line);
+    box-shadow: 0 3px 15px #193c5510;
+}
+
+.civic-app .header .brand,
+.civic-app .header .nav-actions,
+.civic-app .header > div {
+    min-width: 0;
+}
+
+.civic-app .header .brand-img,
+.civic-app .header .logo-img {
+    flex-shrink: 0;
+}
+
+.civic-app .header .nav-actions,
+.civic-app .header > div:last-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.civic-app .header .welcome-text {
+    white-space: normal;
+}
+
+.civic-app .header .btn {
+    min-height: 40px;
+    justify-content: center;
+}
+
+.civic-app .header .brand-text {
+    min-width: 0;
+}
+
+/* ==============================
+   DASHBOARD AND SIDEBAR
+============================== */
+
+.civic-app .layout {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 260px) minmax(0, 1fr);
+    gap: clamp(12px, 2vw, 24px);
+    align-items: start;
+}
+
+.civic-app aside.left {
+    width: 100%;
+    min-width: 0;
+    top: 90px;
+    max-height: calc(100dvh - 105px);
+    overflow: auto;
+    border: 1px solid var(--civic-line);
+}
+
+.civic-app section.content,
+.civic-app .card,
+.civic-app .issue-item > *,
+.civic-app .grid-2 > * {
+    min-width: 0;
+}
+
+.civic-app .card {
+    border: 1px solid var(--civic-line);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #173b5410;
+    padding: clamp(14px, 2vw, 22px);
+}
+
+.civic-app .menu a,
+.civic-app .menu button {
+    min-height: 44px;
+    text-align: left;
+}
+
+.civic-app .menu a.active,
+.civic-app .menu button.active {
+    background: #e7f3fa;
+    color: #075d89;
+    border-color: #cde5f1;
+}
+
+/* ==============================
+   DASHBOARD STATISTICS
+============================== */
+
+.civic-app .stats {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+}
+
+.civic-app .stat {
+    min-width: 0;
+    border: 1px solid var(--civic-line);
+    background: #f9fcff;
+    border-radius: 12px;
+}
+
+/* ==============================
+   ISSUE CARDS
+============================== */
+
+.civic-app .issues-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+
+    max-height: none;
+    overflow: visible;
+    gap: 16px;
+}
+
+.civic-app .issue-item {
+    flex-wrap: wrap;
+}
+
+.civic-app .issue-thumb {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+.civic-app .issue-actions,
+.civic-app .welcome-block,
+.civic-app .issues-header,
+.civic-app .submit-row,
+.civic-app [style*="display:flex"],
+.civic-app [style*="display: flex"] {
+    flex-wrap: wrap;
+}
+
+.civic-app form[style*="display:flex"] > *,
+.civic-app form[style*="display: flex"] > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.civic-app .btn,
+.civic-app .small-btn {
+    white-space: normal;
+    min-height: 40px;
+    border-radius: 10px;
+}
+
+.civic-app .btn:hover,
+.civic-app .small-btn:hover {
+    filter: brightness(.97);
+}
+
+/* ==============================
+   SEARCH BOX
+============================== */
+
+.civic-app .search-box {
+    max-width: 520px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.civic-app .search-box input {
+    min-width: 0;
+    flex: 1;
+}
+
+.civic-app .search-submit {
+    border: 0;
+    border-radius: 10px;
+    background: var(--civic-blue);
+    color: white;
+    padding: 10px 14px;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.civic-app .search-box > i {
+    pointer-events: none;
+}
+
+/* ==============================
+   RESPONSIVE TABLES
+============================== */
+
+.civic-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border: 1px solid var(--civic-line);
+    border-radius: 10px;
+}
+
+.civic-table-scroll:focus-visible {
+    outline-offset: 2px;
+}
+
+.civic-app .civic-table-scroll table {
+    min-width: 620px;
+    margin: 0 !important;
+}
+
+.civic-app .civic-table-scroll th {
+    background: #edf5fa;
+    color: #25485e;
+}
+
+.civic-app .civic-table-scroll td,
+.civic-app .civic-table-scroll th {
+    overflow-wrap: normal;
+}
+
+.civic-app .civic-table-scroll td {
+    overflow-wrap: anywhere;
+}
+
+.civic-app .civic-table-scroll tr:last-child td {
+    border-bottom: 0;
+}
+
+.civic-table-hint {
+    display: none;
+    font-size: .78rem;
+    color: #536779;
+    margin: 8px 0;
+}
+
+.civic-menu-toggle {
+    display: none;
+}
+
+/* ==============================
+   LOGIN AND REGISTRATION
+============================== */
+
+.civic-auth {
+    padding: clamp(12px, 4vw, 32px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(
+        135deg, #eef6fc, #edf8f2
+    );
+}
+
+.civic-auth .card {
+    border: 1px solid var(--civic-line);
+    box-shadow: 0 12px 40px #173b5414;
+    padding: clamp(16px, 5vw, 32px);
+}
+
+.civic-auth input:not([type=checkbox]):not([type=hidden]),
+.civic-auth button {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+.civic-auth .password-field input {
+    padding-right: 65px;
+}
+
+.civic-auth .toggle-password {
+    top: calc(50% - .5rem);
+}
+
+/* ==============================
+   PAYMENT CHECKOUT
+============================== */
+
+.civic-checkout {
+    padding: clamp(12px, 4vw, 40px);
+}
+
+.civic-checkout .card {
+    margin: clamp(12px, 5vw, 40px) auto;
+}
+
+/* ==============================
+   HOME PAGE
+============================== */
+
+.civic-home header.civic-home-header {
+    background: #ffffffed;
+}
+
+.civic-home .civic-home-brand {
+    min-width: 0;
+}
+
+.civic-home .civic-home-actions {
+    flex-shrink: 0;
+}
+
+.civic-home .civic-home-actions button {
+    min-height: 40px;
+}
+
+.civic-home .civic-home-actions .civic-signin {
+    display: flex;
+}
+
+.civic-home .civic-home-mobile-links {
+    display: none;
+}
+
+/* ==============================
+   PROFILE PAGES
+============================== */
+
+.civic-profile .civic-profile-avatar {
+    flex-shrink: 0;
+}
+
+.civic-profile .civic-profile-info {
+    min-width: 0;
+    width: 100%;
+}
+
+/* ==============================
+   TABLET AND SMALL LAPTOP
+============================== */
+
+@media (max-width: 1100px) {
+
+    .civic-table-hint {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .civic-app .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .civic-app aside.left {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 12px;
+    }
+
+    .civic-app .menu {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+        gap: 6px;
+    }
+
+    .civic-app .menu a,
+    .civic-app .menu button {
+        border: 1px solid var(--civic-line);
+    }
+
+    .civic-app aside.left.civic-menu-ready
+    .civic-menu-toggle {
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #eef6fb;
+        color: #075d89;
+        border: 1px solid #d6e8f2;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .civic-app aside.left.civic-menu-ready:not(.civic-menu-open)
+    > :not(.civic-menu-toggle) {
+        display: none;
+    }
+
+    .civic-app aside.left.civic-menu-ready.civic-menu-open
+    > .menu {
+        margin-top: 12px;
+    }
+
+    .civic-app .header {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .civic-app main.container {
+        padding-top: 16px;
+    }
+}
+
+/* ==============================
+   MOBILE DEVICES
+============================== */
+
+@media (max-width: 600px) {
+
+    .civic-app .header .brand {
+        flex: 1 1 100%;
+    }
+
+    .civic-app .header .nav-actions,
+    .civic-app .header > div:last-child {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .civic-app .header .welcome-text,
+    .civic-app .header > div:last-child > span {
+        flex: 1 1 100%;
+        margin: 0;
+        font-size: .85rem;
+    }
+
+    .civic-app .header .btn,
+    .civic-app .small-btn,
+    .civic-app .menu a,
+    .civic-app .menu button {
+        min-height: 44px;
+    }
+
+    .civic-app .header .btn {
+        font-size: .8rem;
+        padding: 8px 9px;
+        gap: 5px;
+    }
+
+    .civic-app .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .civic-app .stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .civic-app .stat {
+        padding: 12px 8px;
+    }
+
+    .civic-app .issue-item {
+        flex-direction: column;
+    }
+
+    .civic-app .issue-thumb {
+        width: 100%;
+        height: clamp(120px, 45vw, 210px);
+    }
+
+    .civic-app .issue-item > div {
+        width: 100%;
+    }
+
+    .civic-app .welcome h1 {
+        font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .civic-app .welcome-block,
+    .civic-app .issues-header {
+        gap: 10px;
+    }
+
+    .civic-app form:not(.search-form)
+    input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+    .civic-app select,
+    .civic-app textarea {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    .civic-app form[style*="display:flex"]
+    > input:not([type=hidden]),
+    .civic-app form[style*="display:flex"] > select {
+        flex: 1 1 100%;
+    }
+
+    .civic-app [style*="min-width:220px"],
+    .civic-app [style*="min-width:200px"] {
+        min-width: 0 !important;
+        max-width: 100%;
+    }
+
+    .civic-app .modal-dialog {
+        margin: 10px;
+    }
+
+    .civic-app .modal-content {
+        max-height: calc(100dvh - 20px);
+        overflow: auto;
+    }
+
+    .civic-app .fab {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    /* Profile */
+
+    .civic-profile .civic-profile-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .civic-profile .civic-profile-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .civic-profile .civic-profile-avatar {
+        width: 88px;
+        height: 88px;
+    }
+
+    .civic-profile main > section {
+        padding: 16px;
+    }
+
+    .civic-profile .civic-profile-info > div {
+        min-width: 0;
+    }
+
+    /* Home page */
+
+    .civic-home .civic-home-header {
+        position: relative;
+    }
+
+    .civic-home .civic-home-bar {
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 0;
+    }
+
+    .civic-home .civic-home-brand {
+        flex: 1 1 100%;
+    }
+
+    .civic-home .civic-home-actions {
+        margin: 0;
+        gap: 8px;
+    }
+
+    .civic-home .civic-home-actions > * {
+        margin: 0 !important;
+    }
+
+    .civic-home .civic-home-mobile-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: .85rem;
+        padding: 0 0 10px;
+    }
+
+    .civic-home .civic-hero {
+        margin-top: 0;
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .civic-home .civic-hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .civic-home .civic-hero .grid-cols-3 {
+        gap: 8px;
+    }
+
+    .civic-home .civic-hero .grid-cols-3 > * {
+        min-width: 0;
+    }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (hover: none) {
+
+    .civic-app .issue-card:hover {
+        transform: none;
+    }
+}
+
+/* ==============================
+   TABLET HOME PAGE
+============================== */
+
+@media (min-width: 601px) and (max-width: 1023px) {
+
+    .civic-home .civic-home-mobile-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-bottom: 8px;
+        font-size: .9rem;
+    }
+
+    .civic-home .civic-home-header {
+        position: relative;
+    }
+
+    .civic-home .civic-hero {
+        margin-top: 0;
+    }
+}

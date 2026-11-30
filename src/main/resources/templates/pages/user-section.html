@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>User Section</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet"
+          th:href="@{/css/responsive.css}"
+          href="/css/responsive.css" />
+
+    <script defer
+            th:src="@{/js/responsive.js}"
+            src="/js/responsive.js">
+    </script>
+  
+</head>
+<body>
+  <div th:fragment="userSection">
+	<section class="py-20 bg-muted/30">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center mb-16 animate-fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">What Can You Report?</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Our platform covers a wide range of civic
+                  issues to help keep your community safe and well-maintained.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div data-slot="card"
+                  class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group bg-white/70 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-fade-in overflow-hidden"
+                  style="animation-delay: 0s;">
+                  <div class="relative h-48 overflow-hidden"><img alt="Road Infrastructure"
+                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      src="https://images.unsplash.com/photo-1547399152-f5bbd6a254b8?q=80&amp;w=1176&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div
+                      class="absolute top-4 left-4 w-10 h-10 bg-white/90 rounded-lg flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-construction h-5 w-5 text-primary" aria-hidden="true">
+                        <rect x="2" y="6" width="20" height="8" rx="1"></rect>
+                        <path d="M17 14v7"></path>
+                        <path d="M7 14v7"></path>
+                        <path d="M17 3v3"></path>
+                        <path d="M7 3v3"></path>
+                        <path d="M10 14 2.3 6.3"></path>
+                        <path d="m14 6 7.7 7.7"></path>
+                        <path d="m8 6 8 8"></path>
+                      </svg></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                      <div class="text-sm font-medium">1,247 reports</div>
+                    </div>
+                  </div>
+                  <div data-slot="card-header"
+                    class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6 pb-2">
+                    <div data-slot="card-title" class="font-semibold text-lg">Road Infrastructure</div>
+                  </div>
+                  <div data-slot="card-content" class="px-6">
+                    <p class="text-muted-foreground text-sm leading-relaxed">Report potholes, damaged roads, broken
+                      sidewalks, and street maintenance issues.</p>
+                  </div>
+                </div>
+                <div data-slot="card"
+                  class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group bg-white/70 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-fade-in overflow-hidden"
+                  style="animation-delay: 0.1s;">
+                  <div class="relative h-48 overflow-hidden"><img alt="Waste Management"
+                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      src="https://plus.unsplash.com/premium_photo-1663076452996-abef3ccfc4f4?q=80&amp;w=1170&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div
+                      class="absolute top-4 left-4 w-10 h-10 bg-white/90 rounded-lg flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-trash h-5 w-5 text-primary" aria-hidden="true">
+                        <path d="M3 6h18"></path>
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                      </svg></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                      <div class="text-sm font-medium">892 reports</div>
+                    </div>
+                  </div>
+                  <div data-slot="card-header"
+                    class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6 pb-2">
+                    <div data-slot="card-title" class="font-semibold text-lg">Waste Management</div>
+                  </div>
+                  <div data-slot="card-content" class="px-6">
+                    <p class="text-muted-foreground text-sm leading-relaxed">Report illegal dumping, overflowing bins,
+                      litter, and garbage collection issues.</p>
+                  </div>
+                </div>
+                <div data-slot="card"
+                  class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group bg-white/70 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-fade-in overflow-hidden"
+                  style="animation-delay: 0.2s;">
+                  <div class="relative h-48 overflow-hidden"><img alt="Environmental Issues"
+                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      src="https://plus.unsplash.com/premium_photo-1664298311043-46b3814a511f?w=1000&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2xpbWF0ZSUyMGNoYW5nZXxlbnwwfHwwfHx8MA%3D%3D">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div
+                      class="absolute top-4 left-4 w-10 h-10 bg-white/90 rounded-lg flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-tree-deciduous h-5 w-5 text-primary" aria-hidden="true">
+                        <path
+                          d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z">
+                        </path>
+                        <path d="M12 19v3"></path>
+                      </svg></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                      <div class="text-sm font-medium">534 reports</div>
+                    </div>
+                  </div>
+                  <div data-slot="card-header"
+                    class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6 pb-2">
+                    <div data-slot="card-title" class="font-semibold text-lg">Environmental Issues</div>
+                  </div>
+                  <div data-slot="card-content" class="px-6">
+                    <p class="text-muted-foreground text-sm leading-relaxed">Report damaged trees, fallen branches,
+                      landscaping problems, and green space issues.</p>
+                  </div>
+                </div>
+                <div data-slot="card"
+                  class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group bg-white/70 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-fade-in overflow-hidden"
+                  style="animation-delay: 0.3s;">
+                  <div class="relative h-48 overflow-hidden"><img alt="Utilities &amp; Infrastructure"
+                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      src="https://images.unsplash.com/photo-1591645321243-3adc1e75cfdc?w=600&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGluZnJhc3RydWN0dXJlfGVufDB8fDB8fHww">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div
+                      class="absolute top-4 left-4 w-10 h-10 bg-white/90 rounded-lg flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-wrench h-5 w-5 text-primary" aria-hidden="true">
+                        <path
+                          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                        </path>
+                      </svg></div>
+                    <div class="absolute bottom-4 left-4 text-white">
+                      <div class="text-sm font-medium">678 reports</div>
+                    </div>
+                  </div>
+                  <div data-slot="card-header"
+                    class="@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6 pb-2">
+                    <div data-slot="card-title" class="font-semibold text-lg">Utilities &amp; Infrastructure</div>
+                  </div>
+                  <div data-slot="card-content" class="px-6">
+                    <p class="text-muted-foreground text-sm leading-relaxed">Report water leaks, gas issues, electrical
+                      problems, and utility infrastructure concerns.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="how-it-works" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-4">How It Works</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Reporting civic issues is simple and
+                  straightforward. Follow these four easy steps to make a difference.</p>
+              </div>
+              <div class="relative">
+                <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-border transform -translate-y-1/2">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+                  <div style="opacity: 1; transform: none;">
+                    <div data-slot="card"
+                      class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group backdrop-blur-md hover:shadow-lg transition-all duration-300 hover:-translate-y-2 bg-white/70 shadow-lg">
+                      <div data-slot="card-content" class="p-6 text-center">
+                        <div class="relative mb-6">
+                          <div
+                            class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" class="lucide lucide-camera h-8 w-8 text-white"
+                              aria-hidden="true">
+                              <path
+                                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+                              </path>
+                              <circle cx="12" cy="13" r="3"></circle>
+                            </svg></div>
+                          <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
+                            1</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Capture the Issue</h3>
+                        <p class="text-muted-foreground leading-relaxed">Take a clear photo of the infrastructure
+                          problem using your mobile device or camera.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="opacity: 1; transform: none;">
+                    <div data-slot="card"
+                      class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group backdrop-blur-md hover:shadow-lg transition-all duration-300 hover:-translate-y-2 bg-white/70 shadow-lg">
+                      <div data-slot="card-content" class="p-6 text-center">
+                        <div class="relative mb-6">
+                          <div
+                            class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" class="lucide lucide-map-pin h-8 w-8 text-white"
+                              aria-hidden="true">
+                              <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                              </path>
+                              <circle cx="12" cy="10" r="3"></circle>
+                            </svg></div>
+                          <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
+                            2</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Add Location Details</h3>
+                        <p class="text-muted-foreground leading-relaxed">GPS automatically captures the exact location,
+                          or manually adjust for precision.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  
+                  <div style="opacity: 1; transform: none;">
+                    <div data-slot="card"
+                      class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group backdrop-blur-md hover:shadow-lg transition-all duration-300 hover:-translate-y-2 bg-white/70 shadow-lg">
+                      <div data-slot="card-content" class="p-6 text-center">
+                        <div class="relative mb-6">
+                          <div
+                            class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" class="lucide lucide-send h-8 w-8 text-white" aria-hidden="true">
+                              <path
+                                d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z">
+                              </path>
+                              <path d="m21.854 2.147-10.94 10.939"></path>
+                            </svg></div>
+                          <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
+                            3</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Submit Your Report</h3>
+                        <p class="text-muted-foreground leading-relaxed">Add a brief description and submit your report
+                          to the appropriate authorities.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="opacity: 1; transform: none;">
+                    <div data-slot="card"
+                      class="text-card-foreground flex flex-col gap-6 rounded-xl border py-6 group backdrop-blur-md hover:shadow-lg transition-all duration-300 hover:-translate-y-2 bg-white/70 shadow-lg">
+                      <div data-slot="card-content" class="p-6 text-center">
+                        <div class="relative mb-6">
+                          <div
+                            class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" class="lucide lucide-circle-check-big h-8 w-8 text-white"
+                              aria-hidden="true">
+                              <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                              <path d="m9 11 3 3L22 4"></path>
+                            </svg></div>
+                          <div
+                            class="absolute -top-2 -right-2 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold">
+                            4</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Track Progress</h3>
+                        <p class="text-muted-foreground leading-relaxed">Monitor the status of your report and receive
+                          updates when action is taken.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          </div>
+          
+       
+  </div>
+</body>
+</html>
+ 
+ 

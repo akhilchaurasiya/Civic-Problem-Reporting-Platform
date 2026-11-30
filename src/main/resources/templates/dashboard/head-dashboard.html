@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Head Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --accent:#0b7db3; --muted:#6b7280; --card-bg:#fff; --surface:#f3f6f8; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Arial;background:var(--surface);color:#0f1724}
+    .header{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(255,255,255,0.98);box-shadow:0 2px 6px rgba(2,6,23,0.06);z-index:120}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-img{width:40px;height:40px;border-radius:8px;background:linear-gradient(180deg,#e6f6ff,#dff3fb);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid transparent;background:white;text-decoration:none;color:inherit;cursor:pointer}
+    main.container{max-width:1200px;margin:0 auto;padding:92px 20px 40px}
+    .layout{display:flex;gap:20px;align-items:flex-start}
+    aside.left{width:300px;background:var(--card-bg);border-radius:12px;padding:18px;box-shadow:0 8px 20px rgba(2,6,23,0.04);position:sticky;top:84px;height:fit-content}
+    .menu{display:flex;flex-direction:column;gap:8px}
+    .menu a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;color:#1f2937;text-decoration:none;border:1px solid transparent}
+    .menu a.active{background:linear-gradient(90deg,#eef6fb,#f7fcff);border-color:rgba(15,105,179,0.06);color:var(--accent)}
+    section.content{flex:1}
+    .card{background:var(--card-bg);border-radius:12px;padding:18px;box-shadow:0 8px 20px rgba(2,6,23,0.04);margin-bottom:16px}
+    table{width:100%;border-collapse:collapse}
+    table th,table td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:middle}
+    .small-btn{background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e6eef6;cursor:pointer;color:var(--accent);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+    .muted { color: #6b7280; font-size:0.9rem; }
+    .img-32 { width:32px;height:32px;border-radius:6px;object-fit:cover }
+  </style>
+  <link rel="stylesheet" th:href="@{/css/responsive.css}" href="/css/responsive.css" />
+  <script defer th:src="@{/js/responsive.js}" src="/js/responsive.js"></script>
+</head>
+<body class="civic-app">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-img">HD</div>
+      <div>
+        <div style="font-weight:700;color:var(--accent)">Department Head</div>
+        <div style="font-size:0.78rem;color:var(--muted)">Head Dashboard</div>
+      </div>
+    </div>
+
+    <div>
+      <span style="margin-right:10px;color:#475569">Welcome, <strong th:text="${displayName}">Head</strong></span>
+      <a th:href="@{/head/logout}" class="btn"><i class="fa fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <!-- LEFT MENU -->
+      <aside class="left">
+        <div style="font-weight:700;color:var(--accent);margin-bottom:8px">Head Menu</div>
+        <nav class="menu">
+          <a th:href="@{/head/dashboard(section='dashboard')}" th:classappend="${section=='dashboard'} ? ' active' : ''"><i class="fa fa-house"></i> Home</a>
+          <a th:href="@{/head/dashboard(section='issues')}" th:classappend="${section=='issues'} ? ' active' : ''"><i class="fa fa-exclamation-triangle"></i> Issues</a>
+          <a th:href="@{/head/dashboard(section='update')}" th:classappend="${section=='update'} ? ' active' : ''"><i class="fa fa-check-double"></i> Update Status</a>
+          <a th:href="@{/head/dashboard(section='resolved')}" th:classappend="${section=='resolved'} ? ' active' : ''"><i class="fa fa-folder-open"></i> Resolved Issues</a>
+          <a th:href="@{/head/dashboard(section='staff')}" th:classappend="${section=='staff'} ? ' active' : ''"><i class="fa fa-user-gear"></i> Department Staff</a>
+          <a th:href="@{/head/profile}"><i class="fa fa-user"></i> Profile</a>
+        </nav>
+        <hr style="border:none;height:1px;background:#eef6fb;margin:12px 0">
+        <div style="color:var(--muted)">Quick actions: add staff, view issues</div>
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <section class="content">
+
+        <!-- DASHBOARD -->
+        <div th:if="${section=='dashboard' or section==null}" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><h2 style="margin:0;color:var(--accent)">Department Overview</h2><div style="color:var(--muted);margin-top:6px">Your department summary</div></div>
+            <div style="text-align:right">
+              <div>Total issues: <strong th:text="${totalIssues}">0</strong></div>
+              <div>Assigned: <strong th:text="${assignedCount}">0</strong></div>
+              <div>In Progress: <strong th:text="${inProgressCount}">0</strong></div>
+              <div>Resolved: <strong th:text="${resolvedCount}">0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ISSUES -->
+        <div th:if="${section=='issues'}" class="card">
+          <h3 style="margin-top:0;color:var(--accent)">Department Issues</h3>
+          <div th:if="${issues == null or #lists.isEmpty(issues)}" class="muted">No issues for your department.</div>
+
+          <div th:if="${issues != null and !#lists.isEmpty(issues)}" class="table-responsive">
+            <div class="civic-table-group"><p class="civic-table-hint">Swipe or scroll sideways to see all columns.</p><div class="civic-table-scroll" role="region" aria-label="Scrollable records" tabindex="0"><table class="table table-hover">
+              <thead class="table-light">
+                <tr>
+                  <th>Title</th>
+                  <th>Reporter</th>
+                  <th>Status</th>
+                  <th>Assigned To</th>
+                  <th>Reported At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="issue : ${issues}">
+                  <td>
+                    <strong th:text="${issue.title != null ? issue.title : 'Untitled Issue'}">Title</strong>
+                    <div style="color:var(--muted);font-size:0.85rem;margin-top:2px;" th:text="${issue.description != null ? issue.description : 'No description'}">Description</div>
+                  </td>
+                  <td th:text="${issue.reportedBy != null ? issue.reportedBy.username : '-'}">reporter</td>
+                  <td>
+                    <!-- explicit handling of statuses so UNKNOWN doesn't appear -->
+                    <span th:switch="${issue.status}">
+                      <span th:case="'REPORTED'" class="badge bg-warning">REPORTED</span>
+                      <span th:case="'FORWARDED'" class="badge bg-secondary">FORWARDED</span>
+                      <span th:case="'ASSIGNED'" class="badge bg-primary">ASSIGNED</span>
+                      <span th:case="'IN_PROGRESS'" class="badge bg-info">IN PROGRESS</span>
+                      <span th:case="'RESOLVED_BY_STAFF'" class="badge bg-indigo text-white" style="background:#6b7280">RESOLVED (Staff)</span>
+                      <span th:case="'VERIFIED'" class="badge bg-success">VERIFIED</span>
+                      <span th:case="'RESOLVED'" class="badge bg-success">RESOLVED</span>
+                      <span th:case="*" class="badge bg-secondary" th:text="${issue.status}">UNKNOWN</span>
+                    </span>
+                  </td>
+                  <td th:text="${issue.assignedTo != null ? issue.assignedTo.username : 'Not assigned'}">assigned</td>
+                  <td th:text="${issue.reportedAt != null ? #temporals.format(issue.reportedAt, 'MMM dd, yyyy') : '-'}">reportedAt</td>
+                  <td>
+                    <div class="btn-group" role="group">
+                      <button type="button" class="btn btn-sm btn-outline-primary" 
+                              th:onclick="'openAssignModal(' + ${issue.id} + ')'" 
+                              title="Assign to Staff">
+                        <i class="fa fa-user-plus"></i>
+                      </button>
+                      <!-- if issue is RESOLVED_BY_STAFF allow quick open to review -->
+                      
+                      <a th:if="${issue.status != null and issue.status.name() == 'RESOLVED_BY_STAFF'}"
+                         th:href="@{|/head/dashboard(section='update')|}" class="btn btn-sm btn-outline-success">Review</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table></div></div>
+          </div>
+        </div>
+
+        <!-- UPDATE STATUS (head reviews staff submissions) -->
+        <div th:if="${section=='update'}" class="card">
+          <h3 style="margin-top:0;color:var(--accent)">Update Status / Verify Staff Submissions</h3>
+          <div th:if="${toVerify == null or #lists.isEmpty(toVerify)}" class="muted">No staff-resolved submissions to review.</div>
+
+          <div th:if="${toVerify != null and !#lists.isEmpty(toVerify)}">
+            <div th:each="issue : ${toVerify]}" class="mb-4 p-3 border rounded">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <h5 th:text="${issue.title}">Issue title</h5>
+                  <div class="muted" th:text="${issue.description}">description</div>
+                  <div style="margin-top:8px">
+                    <div><strong>Resolution Details:</strong></div>
+                    <div th:text="${issue.resolutionDetails != null ? issue.resolutionDetails : '-'}" class="muted"></div>
+                    <div style="margin-top:8px">
+                      <strong>Proof Image:</strong>
+                      <div th:if="${issue.resolvedImageUrl != null}">
+                        <img th:src="${issue.resolvedImageUrl}" style="max-width:320px;border-radius:8px;border:1px solid #eee" />
+                      </div>
+                      <div th:unless="${issue.resolvedImageUrl != null}" class="muted">No proof image uploaded.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="min-width:220px;text-align:right">
+                  <form th:action="@{|/head/issues/${issue.id}/verify|}" method="post" style="display:flex;flex-direction:column;gap:8px">
+                    <label class="form-label">Verification comment (optional)</label>
+                    <textarea name="comment" rows="3" class="form-control" placeholder="Add comment for record..."></textarea>
+                    <button type="submit" class="btn btn-success mt-2"><i class="fa fa-check me-1"></i> Mark as VERIFIED</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESOLVED ISSUES (VERIFIED or RESOLVED) -->
+        <div th:if="${section=='resolved'}" class="card">
+          <h3 style="margin-top:0;color:var(--accent)">Resolved Issues (Verified)</h3>
+          <div th:if="${resolvedIssues == null or #lists.isEmpty(resolvedIssues)}" class="muted">No resolved issues found.</div>
+
+          <div th:if="${resolvedIssues != null and !#lists.isEmpty(resolvedIssues)}" class="table-responsive">
+            <div class="civic-table-group"><p class="civic-table-hint">Swipe or scroll sideways to see all columns.</p><div class="civic-table-scroll" role="region" aria-label="Scrollable records" tabindex="0"><table class="table table-hover">
+              <thead class="table-light">
+                <tr>
+                  <th>Title</th>
+                  <th>Reporter</th>
+                  <th>Status</th>
+                  <th>Resolved At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="issue : ${resolvedIssues}">
+                  <td>
+                    <strong th:text="${issue.title}">Title</strong>
+                    <div class="muted" th:text="${issue.description}">desc</div>
+                  </td>
+                  <td th:text="${issue.reportedBy != null ? issue.reportedBy.username : '-'}">reporter</td>
+                  <td>
+                    <span th:switch="${issue.status}">
+                      <span th:case="'VERIFIED'" class="badge bg-success">VERIFIED</span>
+                      <span th:case="'RESOLVED'" class="badge bg-success">RESOLVED</span>
+                      <span th:case="*" class="badge bg-secondary" th:text="${issue.status}">STATUS</span>
+                    </span>
+                  </td>
+                  <td th:text="${issue.resolvedAt != null ? #temporals.format(issue.resolvedAt,'dd MMM yyyy HH:mm') : '-'}">resolved</td>
+                  <td>
+                    <a th:href="@{|/head/dashboard(section='issues')|}" class="small-btn"><i class="fa fa-eye"></i> View</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table></div></div>
+          </div>
+        </div>
+
+        <!-- STAFF (same as before) -->
+        <div th:if="${section=='staff'}" class="card">
+          <h3 style="margin-top:0;color:var(--accent)">Department Staff</h3>
+          <div style="margin-bottom:12px;">
+            <form th:action="@{/head/staff}" method="post" class="form-inline">
+              <input name="username" placeholder="Staff username" required />
+              <input name="email" placeholder="Email" required />
+              <input name="password" placeholder="Password" required />
+              <button type="submit" class="small-btn"><i class="fa fa-plus"></i> Add</button>
+            </form>
+          </div>
+
+          <h4>Staff List</h4>
+          <div th:if="${staffList == null or #lists.isEmpty(staffList)}" class="muted">No staff found.</div>
+
+          <div class="civic-table-group" th:if="${staffList != null}"><p class="civic-table-hint">Swipe or scroll sideways to see all columns.</p><div class="civic-table-scroll" role="region" aria-label="Scrollable records" tabindex="0"><table>
+            <thead><tr><th>Profile</th><th>Email</th><th>Mobile</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr th:each="s : ${staffList}">
+                <td>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <img class="img-32" th:if="${s.profile != null and s.profile.profileImageUrl != null}" th:src="${s.profile.profileImageUrl}" alt="img"/>
+                    <div>
+                      <div><strong th:text="${s.username}">name</strong></div>
+                      <div class="muted" th:text="${s.department != null ? s.department.name : '-'}">department</div>
+                    </div>
+                  </div>
+                </td>
+                <td th:text="${s.email}">email</td>
+                <td th:text="${s.profile != null ? s.profile.phone : '-'}">phone</td>
+                <td th:text="${s.role}">role</td>
+                <td>
+                  <button type="button" class="small-btn" th:onclick="toggleEdit([[${s.id}]])"><i class="fa fa-pen"></i> Edit</button>
+                  <form th:action="@{|/head/staff/${s.id}/delete|}" method="post" style="display:inline" onsubmit="return confirm('Delete staff?');">
+                    <button type="submit" class="small-btn"><i class="fa fa-trash"></i> Delete</button>
+                  </form>
+                  <div th:attr="id=${'edit-'+s.id}" style="display:none;margin-top:8px">
+                    <form th:action="@{|/head/staff/${s.id}/update|}" method="post" style="display:flex;gap:6px;align-items:center;">
+                      <input name="username" th:value="${s.username}" placeholder="username" />
+                      <input name="email" th:value="${s.email}" placeholder="email" />
+                      <input name="password" placeholder="password (leave empty to keep)" />
+                      <button type="submit" class="small-btn"><i class="fa fa-save"></i> Save</button>
+                      <button type="button" class="small-btn" th:onclick="toggleEdit([[${s.id}]])"><i class="fa fa-times"></i> Cancel</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table></div></div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Assign Issue Modal -->
+  <div class="modal fade" id="assignModal" tabindex="-1" aria-labelledby="assignModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="assignModalLabel">Assign Issue to Staff</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="assignForm" method="post">
+          <div class="modal-body">
+            <input type="hidden" id="assignIssueId" name="issueId">
+
+            <div class="mb-3">
+              <label class="form-label">Select Staff Member</label>
+              <select id="assignStaffId" name="staffId" class="form-select" required>
+                <option value="">Choose staff member...</option>
+                <option th:each="staff : ${staffList}" 
+                        th:value="${staff.id}" 
+                        th:text="${staff.username}">Staff Member</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Assignment Comment (Optional)</label>
+              <textarea id="assignComment" name="comment" class="form-control" rows="3" 
+                        placeholder="Add any comments about this assignment..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa fa-user-plus me-1"></i> Assign Issue
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleEdit(id) {
+      const el = document.getElementById('edit-' + id);
+      if (!el) return;
+      el.style.display = (el.style.display === 'flex' || el.style.display === 'block') ? 'none' : 'flex';
+    }
+
+    function openAssignModal(issueId) {
+      document.getElementById('assignIssueId').value = issueId;
+      document.getElementById('assignForm').action = `/head/issues/${issueId}/assign`;
+      document.getElementById('assignStaffId').value = '';
+      document.getElementById('assignComment').value = '';
+
+      const modal = new bootstrap.Modal(document.getElementById('assignModal'));
+      modal.show();
+    }
+  </script>
+</body>
+</html>

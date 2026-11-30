@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Payment Receipt</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #222; margin: 24px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .brand { font-size:20px; font-weight:700; color:#016dd0; }
+    .meta { text-align:right; font-size:12px; color:#555; }
+    .card { border:1px solid #e6eef7; padding:14px; border-radius:6px; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { padding:8px 6px; border-bottom:1px solid #f0f4f8; text-align:left; font-size:13px; }
+    .total { font-weight:700; font-size:16px; color:#0b7db3; }
+    .section-title { font-weight:700; margin-top:12px; color:#0b7db3; }
+    .small { font-size:12px; color:#555; }
+  </style>
+   <link rel="stylesheet"
+          th:href="@{/css/responsive.css}"
+          href="/css/responsive.css" />
+
+    <script defer
+            th:src="@{/js/responsive.js}"
+            src="/js/responsive.js">
+    </script>
+  
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">CivicReport</div>
+      <div class="small">Building Better Communities</div>
+    </div>
+    <div class="meta">
+      <div>Receipt #: <span th:text="${payment.id}">123</span></div>
+<!--       <div th:text="${#dates.format(payment.paidAt, 'dd-MMM-yyyy HH:mm')}">01-Jan-2025 12:00</div> -->
+      <div th:text="${payment.paidAt != null ? payment.paidAt.format(T(java.time.format.DateTimeFormatter).ofPattern('dd-MMM-yyyy HH:mm')) : ''}">01-Jan-2025 12:00</div>
+      
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Payment Details</div>
+    <table>
+      <tr><th>Issue</th><td th:text="${payment.issue != null ? payment.issue.title : '-'}">Pothole</td></tr>
+      <tr><th>Amount</th><td th:text="'₹ ' + ${payment.amount}">₹ 500</td></tr>
+      <tr><th>Transaction ID</th><td th:text="${payment.transactionId}">txn_123</td></tr>
+      <tr><th>Payment Method</th><td th:text="${payment.paymentMethod}">RAZORPAY</td></tr>
+      <tr><th>Status</th><td th:text="${payment.confirmed ? 'Confirmed' : 'Pending'}">Confirmed</td></tr>
+    </table>
+
+    <div class="section-title">Paid By</div>
+    <table>
+      <tr><th>Name</th><td th:text="${payment.paidBy != null ? (payment.paidBy.profile != null ? payment.paidBy.profile.firstName + ' ' + payment.paidBy.profile.lastName : payment.paidBy.username) : '-'}">John Doe</td></tr>
+      <tr><th>Email</th><td th:text="${payment.paidBy != null ? payment.paidBy.email : '-'}">john@example.com</td></tr>
+      <tr><th>Phone</th><td th:text="${payment.paidBy != null && payment.paidBy.profile != null ? payment.paidBy.profile.phone : '-'}">0123456789</td></tr>
+      <tr>
+        <th>Address</th>
+        <td>
+          <div th:if="${payment.paidBy != null && payment.paidBy.profile != null}">
+            <div th:text="${payment.paidBy.profile.address != null ? payment.paidBy.profile.address.streetAddress : ''}"></div>
+            <div th:text="${payment.paidBy.profile.address != null ? payment.paidBy.profile.address.areaName : ''}"></div>
+            <div th:text="${payment.paidBy.profile.address != null ? payment.paidBy.profile.address.city + ', ' + payment.paidBy.profile.address.state + ' - ' + payment.paidBy.profile.address.pincode : ''}"></div>
+          </div>
+          <div th:if="${payment.paidBy == null || payment.paidBy.profile == null}">-</div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="margin-top:14px; text-align:right;">
+      <span class="total">Total Paid: <span th:text="'₹ ' + ${payment.amount}">₹ 500</span></span>
+    </div>
+  </div>
+
+  <div style="margin-top:18px; font-size:12px; color:#666;">
+    This is a system generated receipt for the civic issue fast-track payment. For any queries contact support.
+  </div>
+</body>
+</html>
