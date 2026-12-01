@@ -12,6 +12,7 @@
 	<groupId>com.techm.cprp</groupId>
 	<artifactId>civic_problem_reporting_platform</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
 	<name>civic_problem_reporting_platform</name>
 	<description>Training Project</description>
 	<url />
@@ -103,6 +104,12 @@
 			<artifactId>razorpay-java</artifactId>
 			<version>1.4.4</version>
 		</dependency>
+		
+		<dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+    <scope>test</scope>
+</dependency>
 
 	</dependencies>
 
