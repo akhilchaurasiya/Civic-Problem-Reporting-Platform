@@ -1,0 +1,71 @@
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: civic-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: "${MYSQL_DATABASE}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+      MYSQL_USER: "${DB_USERNAME}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    networks:
+      - civic-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    image: civic-report:1.0
+    container_name: civic-app
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/${MYSQL_DATABASE}"
+      DB_USERNAME: "${DB_USERNAME}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+
+      RAZORPAY_KEY_ID: "${RAZORPAY_KEY_ID}"
+      RAZORPAY_KEY_SECRET: "${RAZORPAY_KEY_SECRET}"
+
+      MAIL_USERNAME: "${MAIL_USERNAME}"
+      MAIL_PASSWORD: "${MAIL_PASSWORD}"
+
+      APP_BASE_URL: "${APP_BASE_URL}"
+      APP_UPLOAD_BASE_DIR: "/app/uploads"
+
+      SEED_ENABLED: "${SEED_ENABLED:-false}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      HEAD_EMAIL: "${HEAD_EMAIL:-}"
+      HEAD_PASSWORD: "${HEAD_PASSWORD:-}"
+
+    volumes:
+      - upload-data:/app/uploads
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - civic-network
+
+networks:
+  civic-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  upload-data:
