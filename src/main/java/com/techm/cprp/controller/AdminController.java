@@ -256,8 +256,8 @@ public class AdminController {
             User u = opt.get();
             u.setUsername(username);
             u.setEmail(email);
-            if (password != null && !password.trim().isEmpty()) {
-                u.setPassword(password); // TODO: hash
+            if (password != null && !password.isBlank()) {
+                u.setPassword(passwordEncoder.encode(password));
             }
             userRepository.save(u);
             red.addFlashAttribute("success", "Head updated");
@@ -271,29 +271,46 @@ public class AdminController {
 
     // Admin adds staff -> auto approved
     @PostMapping("/staff")
-    public String addStaffAsAdmin(@RequestParam String username,
-                                  @RequestParam String email,
-                                  @RequestParam String password,
-                                  @RequestParam(required = false) Long categoryId,
-                                  RedirectAttributes red,
-                                  HttpSession session) {
-        if (!requireAdmin(session)) return "redirect:/signin";
+    public String addStaffAsAdmin(
+            @RequestParam String username,
+            @RequestParam String email,
+            @RequestParam String password,
+            @RequestParam(required = false) Long categoryId,
+            RedirectAttributes red,
+            HttpSession session) {
+
+        if (!requireAdmin(session)) {
+            return "redirect:/signin";
+        }
+
+        if (userRepository.existsByEmail(email)) {
+            red.addFlashAttribute("error", "Email already registered");
+            return "redirect:/admin?section=staff";
+        }
+
+        if (password.isBlank()) {
+            red.addFlashAttribute("error", "Password is required");
+            return "redirect:/admin?section=staff";
+        }
 
         User u = new User();
+
         u.setUsername(username);
         u.setEmail(email);
-        u.setPassword(password);
+        u.setPassword(passwordEncoder.encode(password));
         u.setRole(Role.STAFF);
         u.setEnabled(true);
         u.setApproved(true);
 
         if (categoryId != null) {
-            categoryRepository.findById(categoryId).ifPresent(u::setDepartment); // 🔹 assign category
+            categoryRepository.findById(categoryId)
+                    .ifPresent(u::setDepartment);
         }
 
         userRepository.save(u);
 
         red.addFlashAttribute("success", "Staff added and approved");
+
         return "redirect:/admin?section=staff";
     }
 
@@ -316,11 +333,33 @@ public class AdminController {
     }
 
     @PostMapping("/staff/{id}/delete")
-    public String deleteStaff(@PathVariable Long id, RedirectAttributes red, HttpSession session) {
-        if (!requireAdmin(session)) return "redirect:/signin";
+    public String deleteStaff(
+            @PathVariable Long id,
+            RedirectAttributes red,
+            HttpSession session) {
 
-        userRepository.deleteById(id);
-        red.addFlashAttribute("success", "Staff deleted");
+        if (!requireAdmin(session)) {
+            return "redirect:/signin";
+        }
+
+        Optional<User> opt = userRepository.findById(id);
+
+        if (opt.isEmpty() || opt.get().getRole() != Role.STAFF) {
+
+            red.addFlashAttribute("error", "Staff not found");
+
+            return "redirect:/admin?section=staff";
+        }
+
+        User staff = opt.get();
+
+        staff.setEnabled(false);
+
+        userRepository.save(staff);
+
+        red.addFlashAttribute(
+                "success", "Staff deactivated successfully");
+
         return "redirect:/admin?section=staff";
     }
 }
