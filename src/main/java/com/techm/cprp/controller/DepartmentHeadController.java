@@ -139,7 +139,9 @@ public class DepartmentHeadController {
 
         staff.setUsername(username);
         staff.setEmail(email);
-        if (password != null && !password.trim().isEmpty()) staff.setPassword(password);
+        if (password != null && !password.isBlank()) {
+            staff.setPassword(passwordEncoder.encode(password));
+        }
         userRepository.save(staff);
         red.addFlashAttribute("success", "Staff updated");
         return "redirect:/head/dashboard?section=staff";
@@ -163,8 +165,11 @@ public class DepartmentHeadController {
             return "redirect:/head/dashboard?section=staff";
         }
 
-        userRepository.delete(staff);
-        red.addFlashAttribute("success", "Staff deleted");
+        staff.setEnabled(false);
+        userRepository.save(staff);
+
+        red.addFlashAttribute(
+                "success", "Staff deactivated successfully");
         return "redirect:/head/dashboard?section=staff";
     }
 
@@ -185,6 +190,16 @@ public class DepartmentHeadController {
             return "redirect:/head/dashboard?section=issues";
         }
         User staff = staffOpt.get();
+        
+        if (staff.getRole() != Role.STAFF
+                || !staff.isEnabled()
+                || !staff.isApproved()) {
+
+            red.addFlashAttribute(
+                    "error", "Staff is inactive or not approved");
+
+            return "redirect:/head/dashboard?section=issues";
+        }
 
         // ensure staff belongs to same department
         IssueCategory dept = head.getDepartment();
@@ -294,8 +309,8 @@ public class DepartmentHeadController {
 
         head.setUsername(username);
         head.setEmail(email);
-        if (password != null && !password.trim().isEmpty()) {
-            head.setPassword(password);
+        if (password != null && !password.isBlank()) {
+            head.setPassword(passwordEncoder.encode(password));
         }
         userRepository.save(head);
         session.setAttribute("loggedInUser", head);
